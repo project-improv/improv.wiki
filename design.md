@@ -39,7 +39,7 @@
 ### Test cases
 
 
-## Image Processing
+## [Image Processing](process)
  - Purpose: Given an image (from file or shared structure), produce neural activity information.
  - Should include motion stabilization, neuron-finding, and spike identification.
  - Class wraps CaImAn functionality (OnACID, CNMF)
