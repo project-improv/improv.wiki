@@ -1,4 +1,4 @@
-## Master Server
+## [Master Server](server)
  - Purpose: To handle the entire pipeline and communication between other classes in the system. Also manages disk I/O for now.
  - Not persistent. Created during system initialization based on user input or config files.
  - Class name: NeuralNexus
@@ -10,7 +10,7 @@
  - Unit and system integration tests
 
 
-## Front Panel
+## [Front Panel](front-panel)
  - Purpose: To handle all visualization and user input. Communicates with the server. 
 
 ### Attributes
@@ -19,7 +19,7 @@
 ### Test cases
 
 
-## Configuration Parameters
+## [Configuration Parameters](config-params)
  - Purpose: To contain any and all configuration parameters for the experiment.
  - Logs (via the server) initial and changed states
  - Class also wraps CNMFParams
@@ -29,7 +29,7 @@
 ### Test cases
 
 
-## Image Acquisition
+## [Image Acquisition](acquisition)
  - Purpose: Acquire an image from a source to hand off to the server.
  - Implements some kind of buffer to ensure no lost frames.
  - Class wraps imagemp functionality
@@ -49,9 +49,8 @@
 ### Test cases
 
 
-## Activity
+## [Activity](activity)
  - Purpose: To contain the object describing neural activity
- - Potentially a subclass (attribute) of the server
  - Class name: NeuralExciton
  - Class wraps CaImAn objects (Estimates)
 
@@ -60,7 +59,7 @@
 ### Test cases
 
 
-## Inference
+## [Inference](inference)
  - Purpose: Given some neural activity, produce an online estimate of the effects of each neuron's response. 
  - Class name: Neurlock
 
@@ -69,6 +68,6 @@
 ### Test cases
 
 
-## Stimulation
+## [Stimulation](stimulation)
  - Purpose: To send a stimulus to the subject under study.
  - Class: not yet implemented
