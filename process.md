@@ -1,0 +1,12 @@
+## Pipeline for online processing using CaImAn
+
+### Initialization
+ - Get CNMFParams or similar object from server
+ - Instantiate OnACID object using CNMFParams 
+ - Call OnACID.initialize_online()
+
+### Real-time processing
+ - Wait for frame from server
+ - For each given frame, run local method process_frame()
+ - If requested, also update shapes for neuron finding
+ - Return Estimates or similar object to server
