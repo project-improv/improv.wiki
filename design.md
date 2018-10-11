@@ -28,6 +28,19 @@
 ### Test cases
 
 
+## [Data Store](store)
+ - Purpose: Backend data store. Handled by server.
+ - Current implementation in Pyarrow Plasma. Class name Limbo.
+ - Can be implemented with different store types.
+
+### Attributes
+ - PlasmaClient to communicate with store
+### Methods
+ - startStore: start running plasma server in subprocess
+ - closeStore: kill subprocess running server
+ - connectStore: create a client to connect to store
+
+
 ## [Configuration Parameters](config-params)
  - Purpose: To contain any and all configuration parameters for the experiment.
  - Logs (via the server) initial and changed states
