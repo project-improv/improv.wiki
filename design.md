@@ -7,6 +7,9 @@
  - All other objects in the processing pipeline
  - Data store: includes frames, logs
 ### Methods
+ - For data store:
+    - _startStore: start running plasma server in subprocess
+    - _closeStore: kill subprocess running server
  - Load objects: Based on user selection for acquisition, processing, etc
  - Run: Multiprocessing of simultaneous/asynchronous running objects
  - Update visualization
@@ -35,10 +38,11 @@
 
 ### Attributes
  - PlasmaClient to communicate with store
+ - dict to hold internal correspondence between simple object names and their IDs  -- limited use
 ### Methods
- - startStore: start running plasma server in subprocess
- - closeStore: kill subprocess running server
  - connectStore: create a client to connect to store
+ - get: get items from store
+ - put: put items into store
 
 
 ## [Configuration Parameters](config-params)
