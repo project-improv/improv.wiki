@@ -20,3 +20,18 @@
    * Pipeline components wait or run depending on signals from nexus server
    * Front end interfaces with the user and the server
 
+
+
+### Code pipeline
+ - Front end as GUI is run first
+   * Creates Nexus and communicates with it
+   * Nexus can alternatively be run as stand-alone on command line
+   * Has store client from Nexus from which to pull images, plots
+   * Also hands off user-input in the form of configuration to Nexus
+ - Nexus runs inside front-end and handles all communication 
+   * Starts data store server and handles clients interfacing with the store
+   * between front-end (user) and other components
+   * between components in the form of signaling
+ - Other components: analysis, processing, etc
+   * Have access to the store through the client provided by Nexus
+
