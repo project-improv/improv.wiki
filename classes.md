@@ -26,8 +26,12 @@
  - img_norm: norm of loaded data, std+median
  
  - t: counter during online fitting; used if show movie and in create_frame method (problematic)
- - captions: list of captions in show movie. Unused.
+ - t_shapes: list of times for shape updating
+ - t_detect: list of times
+ - t_motion: list of times
+ - comp_upd: list of updated components, used to count updating shapes during fit_next
 
+ - captions: list of captions in show movie. Unused.
  - dview: Unused.
 
 Below from update_num_components: Potentially problematic.
