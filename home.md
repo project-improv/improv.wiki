@@ -4,7 +4,7 @@ Welcome to the rasp wiki!
 
  - [Project Overview](overview)
  - [System Design](design)
- - [Interfaces](interfaces)
+ - [API](interfaces)
  - [Milestones](milestones)
  - [System Operation](operation)
 
