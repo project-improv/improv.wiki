@@ -14,6 +14,19 @@ All modules must implement:
 
 In addition, the run function must check the module's internal signals queue (q_sig) for master signals from Nexus before continuing any operations. This can be done asynchronously if desired, or synchronously before each run internal step. See the Module.run() function for an example. 
 
+The links between queues (q_in, q_out, optional extras) are defined in a configuration file. For example:
+
+```connections:
+  Acquirer.q_out: [Processor.q_in, Visual.raw_frame_queue] #second is user-defined, added as extra Link
+  Processor.q_out: [Analysis.q_in]
+  Analysis.q_out: [Visual.q_in]
+  InputStim.q_out: [Analysis.input_stim_queue]
+```
+Thus each module's output queue is tied to one or more input-type queues of other modules. Nexus handles automatically creating and setting these links among modules. The user need only to put/get to/from these named queues. 
+
+Note that each input queue must only have one source. All queues are single source, multiple drain. 
+
+
 ### Acquirer
 Expected behavior: Continuously acquire frames while storing each frame in the DS.
 
