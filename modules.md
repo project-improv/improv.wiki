@@ -19,10 +19,24 @@ TweakModule():
   self.options
 ```
 
-Has a name (typical an overall type of module, e.g., Visual or Processor);
+Has a name (typical an overall type of module, e.g., Visual or Processor) which must be unique;
 a packagename and classname used for instatiation;
 and any other optional arguments passed onto the class instance. 
 
 ### Connections
 Simply reads in the list of connections and puts them into a dictionary self.connections: `self.connections.update({name:connection})`. 
 Connection is a list itself of drains, and name is the desired source of the connection (some class.q_out, typically). 
+
+----------------------------------
+## Nexus
+The Nexus controller also has information about modules and connections, loaded from Tweak. 
+
+### Modules
+First, Nexus gets `self.tweak.modules` from Tweak and instantiates each item based on the TweakModule.classname, etc. It ensures each modules gets a store connection and signal and communication Links (`q_comm, q_sig`).
+It then only stores the name and instance in the dictionary self.modules: `self.modules.update({name:instance})`.
+
+This is not to be confused with the modules dictionary in Tweak, though they use the same `name` as a key. Tweak stores configuration information (options, user input) and Nexus stores runtime information. A Tweak object can be saved for later usage; Nexus cannot.  
+
+### Connections
+For each source and drain (list) in `self.tweak.connections` is used to create new Links and assign them to the relevant modules. 
+(If there are multiple drains, a MultiLink is used to replicate information from the single source to each drain.)
