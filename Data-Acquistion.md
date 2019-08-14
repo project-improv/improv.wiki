@@ -1,9 +1,9 @@
 Raw image frames can be sent into the system using a HDF5 file and MATLAB.
 
-## From HDF5
+### From HDF5
 Using the demo file from CaImAn, `Tolias_mesoscope_1.h5`, the system gets the image stack in NumPy array and sends out images every `1/framerate` second.
 
-## From Scanbox
+### From Scanbox
 Scanbox offers real-time frame sharing via a memory-mapped file ([more details](https://scanbox.org/2016/02/11/memory-mapped-data-sharing-for-real-time-processing/)). However, these could only be accessed quickly within the MATLAB infrastructure. Therefore, we need to create another MATLAB instance in order to access the memory-mapped data.
 
 To demonstrate data transfer from a memory-mapped file, we create a test system with two files: `header` and `img` (check the comments in `generator.m`). The header is an int16 array that contains status information (clear to start, new data available). The img is an struct int16 array with dimensions of a single image frame. Make sure to run `generator.m` before running `improv`.
