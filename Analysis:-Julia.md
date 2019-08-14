@@ -8,7 +8,7 @@ j_func = julia.eval('julia_function')
 j_func(2)
 ```
 ### Using NumPy array as a function input
-When sending a NumPy array to Julia, PyJulia copies the entire array by default. This is safer but comes at a speed cost. By specifying the conversion type to `PyArray`, however, a zero-copy transfer can be achieved. For more details, check the Python object interfaces section in the [PyCall readme](https://github.com/JuliaPy/PyCall.jl/blob/master/README.md) (PyJulia is based on PyCall).
+When sending a NumPy array to Julia, PyJulia copies the entire array by default. This is safer but comes at a speed cost. By specifying the conversion type to `PyArray`, however, a zero-copy transfer can be achieved. For more details, check the Python object interfaces section in the PyCall [readme](https://github.com/JuliaPy/PyCall.jl/blob/master/README.md) (PyJulia is based on PyCall).
 
 ```python
 j_func = julia.eval('pyfunction(julia_function, PyArray)')
