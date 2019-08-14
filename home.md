@@ -11,7 +11,7 @@ Welcome to the rasp wiki!
 ## Module Documentations
  - [Acquirer](Data Acquisition)
 
-## File system structure
+## File System Structure
 
 Plan for organizing the repo:
 
@@ -21,9 +21,8 @@ Plan for organizing the repo:
  - `test/`: Top-level directory for all test code. Mirrors the src directory structure
 
 ## Overview
-## Overview of real-time analysis platform
 
-### User pipeline
+### User Pipeline
  - Configure experimental setup: 
    * Choose image acquisition source, which chooses an Acquisition module
    * Choose processing sources, currently only caiman. Can be broken out: 
@@ -45,7 +44,7 @@ Plan for organizing the repo:
 
 
 
-### Code pipeline
+### Code Pipeline
  - Front end as GUI is run first
    * Creates Nexus and communicates with it
    * Nexus can alternatively be run as stand-alone on command line
