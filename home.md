@@ -8,6 +8,9 @@ Welcome to the rasp wiki!
  - [Milestones](milestones)
  - [System Operation](operation)
 
+## Module Documentations
+ - [Acquirer](Data Acquisition)
+
 ## File system structure
 
 Plan for organizing the repo:
