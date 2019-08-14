@@ -1,0 +1,1 @@
+Raw image frames can be sent into the system using a HDF5 file and MATLAB.
