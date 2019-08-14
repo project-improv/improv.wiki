@@ -21,6 +21,7 @@ When the module receives the `run` signal, it changes a value in the `header` ar
 raw: matlab.mlarray.int16 = self.eng.eval('img.Data.data')
 frame = np.array(raw._data).reshape(raw.size[::-1]).T
 ```
+![Time per cycle of MATLAB acquisition](https://user-images.githubusercontent.com/34997334/63043443-40a05080-be9a-11e9-9a68-82331616b30e.png)
 
 ## From ScanImage
 ScanImage offers the ability user-defined functions upon a [pre-defined event](http://scanimage.vidriotechnologies.com/display/SI2019/User+Functions). An example code to grab frames is available at the bottom of [this page](http://scanimage.vidriotechnologies.com/display/SI2019/ScanImage+API). Like in the case of Scanbox, we can write this data down into a memory-mapped file, which is being monitored by `improv`.
