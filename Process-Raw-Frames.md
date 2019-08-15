@@ -14,6 +14,11 @@ Overall need to break up and wrap existing OnACID.fit_online()
    * If requested, also update shapes for neuron finding
  - Return Estimates or similar object to data store
 
+### Benchmark
+<img width="600" alt="Memory Consumption" src="https://user-images.githubusercontent.com/34997334/63104517-1fe50300-bf4d-11e9-8bd1-463d50cbd8df.png">
+
+
+
 ## Suite2p
 Instead of CaImAn, Suite2p could be used to process raw frames. This is demonstrated in `batch_process.py`.
 
