@@ -1,7 +1,7 @@
 Offline store is implemented using the [LMDB](https://lmdb.readthedocs.io/en/release/) key-value database. This system serves as an storage extension to the online store while allowing data to be accessed after the experiment.
 This is located in `nexus.store.LMDBStore`.
 
-## Parameters
+### Parameters
 `use_hdd=False` Enable/Disable LMDB functionality
 
 `hdd_maxstore=1e12` Maximum database size. There is no penalty in setting this as big as possible.
@@ -12,10 +12,10 @@ This is located in `nexus.store.LMDBStore`.
 
 `commit_freq=20` Get the data into a writing queue every _ frames.
 
-## Description
+### Description
 When `use_hdd` is set to `True`, all objects that are put in to the `Store` is captured and saved on to the LMDB database with the following key `{originating module}{frame number}{time.time()}`. Once a module requests an object that is not available in the `PlasmaStore`, the object ID gets translated into the LMDB key, and the object is retrieved.
 
-## Offline Access
+### Offline Access
 Once the experiment is finished, the data remain available and can be analyzed using `utils.reader.LMDBReader`. The API is as followed.
 
 ```python
