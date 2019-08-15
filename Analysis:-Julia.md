@@ -17,6 +17,6 @@ j_func(np.zeros((100,100)
 Array transfers from Julia, on the other hand, is zero-copy by default.
 
 ### Benchmark
-<img width="750" alt="NumPy Transfer Benchmark" src="https://user-images.githubusercontent.com/34997334/63102946-1dcd7500-bf4a-11e9-8672-6b0f4948517e.png">
+<p align="center"><img width="600" alt="NumPy Transfer Benchmark" src="https://user-images.githubusercontent.com/34997334/63102946-1dcd7500-bf4a-11e9-8672-6b0f4948517e.png"></p>
 
 Scaling of NumPy array transfer time from/to Julia. Error bar is 95% CI.
