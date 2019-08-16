@@ -1,5 +1,10 @@
+## Overview
+`Nexus` is the central controller of `improv`. It performs the following:
+1. Start all modules in its own process (based on `Tweak`).
+2. Creates bidirectional communication links between itself and each module.
+
 ## Configuration File
-`improv` uses an YAML file to store configuration (specified at `createNexus`). The file must be structured as in the example below.
+Nexus configuration is stored in the `Tweak` class, which is parsed from a YAML file (specified at `createNexus`). The file must be structured as in the example below.
 
 ```yaml
 modules:
@@ -19,14 +24,14 @@ connections:
 ```
 Here, there are two modules named Acquirer and Processor. `package` and `class` are required. `class` refers to the class name of the module and `package` refers to the package that contains that class. `config_file` is an optional keyword for a path to an extra YAML configuration file. This file is parsed automatically into a `dict` and passed into `__init__` as a `config` keyword argument. All remaining key-value pairs are passed as keyword arguments to the `__init__` method of each class. 
 
-This is an example of the arguments from the YAML file above when instantiating a module.
+This is how Nexus instantiates a class based on the YAML file above.
 ```python
 class FileAcquirer(Module):  # in src/acquire/acquire.py
     def __init__(self, filename='../data/Tolias_mesoscope_2.hdf5', framerate=15):
         pass
 ```
 
-`connections` specifies communication links based on `multiprocessing.Queue`. The format is `input: output`. Note that the output needs to be a `list`, which also means that links with multiple destinations are allowed.
+`connections` specifies communication links based on `multiprocessing.Queue`. The format is `input: output`. Note that the output needs to be a `list`, which also means that links with multiple destinations are allowed. In this case, `Acquirer` has a link to `Processor`. In addition to this, all modules have two-way links to/from `Nexus` (`q_comm` and `q_sig`, respectively).
 
 ## Tweak
 The Tweak class is an internal representation of the configuration file. It is parsed from the YAML configuration file. Like the YAML, it has two main attributes: `modules` and `connections`, both of which are `dict`.
@@ -46,6 +51,9 @@ The `package` and `class` key from the YAML is passed into `self.packagename` an
 
 ### Tweak.connections
 This `dict` is the exact `dict` representation of the `connections` segment in the YAML file.
+
+### Dynamic Tweak Update
+pass
 
 ----------------------------------
 ## Nexus
