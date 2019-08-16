@@ -1,31 +1,51 @@
+## Configuration File
+`improv` uses an YAML file to store configuration (specified at `createNexus`). The file must be structured as in the example below.
+
+```yaml
+modules:
+  Acquirer:
+    package: acquire.acquire
+    class: FileAcquirer
+    filename: ../data/Tolias_mesoscope_2.hdf5
+    framerate: 15
+
+  Processor:
+    package: process.process
+    class: CaimanProcessor
+    config_file: ../caiman_config.yml
+
+connections:
+  Acquirer.q_out: [Processor.q_in]
+```
+Here, there are two modules named Acquirer and Processor. `package` and `class` are required. `class` refers to the class name of the module and `package` refers to the package that contains that class. `config_file` is an optional keyword for a path to an extra YAML configuration file. This file is parsed automatically into a `dict` and passed into `__init__` as a `config` keyword argument. All remaining key-value pairs are passed as keyword arguments to the `__init__` method of each class. 
+
+This is an example of the arguments from the YAML file above when instantiating a module.
+```python
+class FileAcquirer(Module):  # in src/acquire/acquire.py
+    def __init__(self, filename='../data/Tolias_mesoscope_2.hdf5', framerate=15):
+        pass
+```
+
+`connections` specifies communication links based on `multiprocessing.Queue`. The format is `input: output`. Note that the output needs to be a `list`, which also means that links with multiple destinations are allowed.
+
 ## Tweak
-Reads in from yaml configuration file (self.configFile) two pieces of information: Modules and Connections.
-```
-Tweak():
-  self.configFile
-  self.modules = {}
-  self.connections = {}
-```
+The Tweak class is an internal representation of the configuration file. It is parsed from the YAML configuration file. Like the YAML, it has two main attributes: `modules` and `connections`, both of which are `dict`.
 
-### Modules
-For each module description, create a TweakModule object. Tweak then puts the TweakModule object into a dictionary self.modules with key TweakModule.name: `self.modules.update({name:TweakModule})` 
+### Tweak.modules 
+A `dict` that contains the configuration of all modules in a `name: TweakModule` format. The TweakModule class signature is shown below.
 
-#### TweakModule
+```python
+class TweakModule:
+    self.name = name
+    self.packagename = packagename
+    self.classname = classname
+    self.options = dict()
+    self.config = dict()
 ```
-TweakModule():
-  self.name
-  self.packagename
-  self.classname
-  self.options
-```
+The `package` and `class` key from the YAML is passed into `self.packagename` and `self.classname`, respectively. `self.config` is a parsed YAML file from `config_file` (if specified). All other keyword arguments are stored in `self.options`.
 
-Has a name (typical an overall type of module, e.g., Visual or Processor) which must be unique;
-a packagename and classname used for instatiation;
-and any other optional arguments passed onto the class instance. 
-
-### Connections
-Simply reads in the list of connections and puts them into a dictionary self.connections: `self.connections.update({name:connection})`. 
-Connection is a list itself of drains, and name is the desired source of the connection (some class.q_out, typically). 
+### Tweak.connections
+This `dict` is the exact `dict` representation of the `connections` segment in the YAML file.
 
 ----------------------------------
 ## Nexus
