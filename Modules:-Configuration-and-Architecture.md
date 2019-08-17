@@ -22,7 +22,7 @@ modules:
 connections:
   Acquirer.q_out: [Processor.q_in]
 ```
-Here, there are two modules named Acquirer and Processor. `package` and `class` are required. `class` refers to the class name of the module and `package` refers to the package that contains that class. `config_file` is an optional keyword for a path to an extra YAML configuration file. This file is parsed automatically into a `dict` and passed into `__init__` as a `config` keyword argument. All remaining key-value pairs are passed as keyword arguments to the `__init__` method of each class. 
+Here, there are two modules named `Acquirer` and `Processor`. `package` and `class` are required. `class` refers to the class name of the module and `package` refers to the package that contains that class. `config_file` is an optional keyword for a path to an extra YAML configuration file. This file is parsed automatically into a `dict` and passed into `__init__` as a `config` keyword argument. All remaining key-value pairs are passed as keyword arguments to the `__init__` method of each class. 
 
 This is how Nexus instantiates a class based on the YAML file above.
 ```python
@@ -36,7 +36,7 @@ class FileAcquirer(Module):  # in src/acquire/acquire.py
 ## Tweak
 The Tweak class is an internal representation of the configuration file. It is parsed from the YAML configuration file. Like the YAML, it has two main attributes: `modules` and `connections`, both of which are `dict`.
 
-### Tweak.modules 
+### `Tweak.modules`
 A `dict` that contains the configuration of all modules in a `name: TweakModule` format. The TweakModule class signature is shown below.
 
 ```python
@@ -49,7 +49,7 @@ class TweakModule:
 ```
 The `package` and `class` key from the YAML is passed into `self.packagename` and `self.classname`, respectively. `self.config` is a parsed YAML file from `config_file` (if specified). All other keyword arguments are stored in `self.options`.
 
-### Tweak.connections
+### `Tweak.connections`
 This `dict` is the exact `dict` representation of the `connections` segment in the YAML file.
 
 ### Dynamic Tweak Update
