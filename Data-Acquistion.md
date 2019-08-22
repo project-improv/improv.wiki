@@ -44,4 +44,4 @@ Open the `User Functions` panel and load `usr_funcs.cfg`. ScanImage will call `i
 
 ### Benchmark
 <p align="center"><img width="600" alt="" src="https://user-images.githubusercontent.com/34997334/63537159-23473400-c4e3-11e9-8d13-7cdf1ab33c76.png"></p>
-Time from `grabFrame` to NumPy array (512x512 int16). Core i7-4750HQ (Crystalwell, 3.1 GHz at the time of benchmark).
+Time from `grabFrame` to NumPy array (512x512 int16). Core i7-4750HQ (Crystalwell, 3.1 GHz at the time of benchmark). Time scales linearly with data size.
