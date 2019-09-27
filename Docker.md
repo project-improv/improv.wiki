@@ -5,6 +5,5 @@ Windows Subsystem for Linux 2 (WSL 2) is scheduled for release in the 20H1 build
 
 ### Instructions
 1. Follow the [installation instruction] for WSL 2(https://docs.microsoft.com/en-us/windows/wsl/wsl2-install).
-   * 
 
-[Docker](https://docs.docker.com/docker-for-windows/edge-release-notes/)
+2. Install [Docker](https://docs.docker.com/docker-for-windows/edge-release-notes/). **Install version 2.1.2, NOT 2.1.3.** There is a bug that prevents WSL 2 Tech Preview from functioning.
