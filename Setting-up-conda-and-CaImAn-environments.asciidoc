@@ -1,0 +1,47 @@
+## Procedure
+
+Open your shell and enter the following commands:
+
+1. Replace “envname” in the following command with whatever you want to name this conda environment. We need to use Python 3.6 for this project; “=” means use this specific version
+```bash
+conda create --name envname python=3.6
+```
+2. Proceed with Anaconda package plan:
+```bash
+Proceed ([y]/n)? y
+```
+3. Activate this environment (replace "envname" with name you used)
+```bash
+conda activate envname
+```
+4. Clone the desired git repo into this environment, then go back up to the root directory
+```bash
+git clone git@github.com:pearsonlab/improv.git
+cd ~
+```
+5. Now follow CaImAn setup instructions:
++
+. Clone CaImAn
+```bash
+git clone https://github.com/flatironinstitute/CaImAn
+```
++
+. Go into the CaImAn directory you just cloned and create a caiman environment using the provided YAML file
+```bash
+cd CaImAn/
+conda env create -f environment.yml -n caiman
+```
++
+. Finish CaImAn setup
+```bash
+source activate caiman
+pip install -e .
+python caimanmanager.py install --inplace
+```
++
+6. Now run a demo:
+```bash
+cd demos
+cd general
+python demo_OnACID_mesoscope.py
+```
