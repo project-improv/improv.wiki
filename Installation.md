@@ -56,9 +56,9 @@ One of the primary dependencies of this project, Apache Arrow Plasma, does not h
    ```
 
 5. Add `improv` to `PYTHONPATH`.
-   This step adds the `improv` directory 
+   An absolute path is needed as shown in the example below.
    ```bash
-   export PYTHONPATH=$PYTHONPATH: # Current absolute path to improv/src
+   export PYTHONPATH=$PYTHONPATH:/home/user/improv/src  # Example path to improv/src
    ```
 
 Note that the environmental variables has to be redefined every time a new shell is started. A more permanent solution would be to include these commands into the `.bashrc` or `.zshrc` file so that the variables are automatically redefined.
