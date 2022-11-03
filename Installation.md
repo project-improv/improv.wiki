@@ -14,18 +14,8 @@
    ```
 
 ### Windows
-One of the primary dependencies of this project, Apache Arrow Plasma, does not have Windows support. However, in the 2017 Windows 10 Fall Creators Update, Microsoft released the Windows Subsystem for Linux (WSL) system, which enabled the use of Linux software on Windows.
 
-1. Start Windows PowerShell as an Administrator (accessible by right clicking the `Start` button on the taskbar and choosing `Windows PowerShell (Admin)`.
-2. Copy in the following command and Press Enter on the keyboard.
-   ```
-   Enable-WindowsOptionalFeature -Online -FeatureName Microsoft-Windows-Subsystem-Linux
-   ```
-3. Restart the system when prompted.
-4. Install Ubuntu 18.04 LTS from the [Windows Store](https://www.microsoft.com/en-us/p/ubuntu-1804-lts/9n9tngvndl3q)
-5. After installation, launch the `Ubuntu 18.04 LTS` app from the Start menu. This finalizes the installation.
-6. When prompted, set up the username and password of the Ubuntu system.
-7. WSL can be accessed by starting Windows PowerShell and typing `wsl`.
+Please consult the separate page for Windows Installation.
 
 # Installation
 
