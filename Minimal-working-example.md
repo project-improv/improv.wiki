@@ -12,6 +12,8 @@ In this example, we will have two actors, denoted "Generator" and "Processor", e
 
 At each time step, Generator will generate 5 integers from 1-100, and send them to Processor. Processor will then compute the average of these 5 numbers and output them to stdout. It will also keep track of a cumulative average. 
 
+\*Note that the arrows between the store and the actors is dashed, unlike the arrow between actors. This is to denote that while the link between actors is an object(an instance of Link.py) that explicitly allows communication, any actor by default has read and write access to the store. 
+
 # Running the demo
 
 To start the demo, execute the following commands:
@@ -20,7 +22,6 @@ To start the demo, execute the following commands:
 3. When you see that improv has started all processes, type `setup` into the command line. This will begin the setup process, executing user defined setup functions. You should see the following output:
 
 ![improvwikioutput1](https://user-images.githubusercontent.com/104780909/199650389-dd0da8c4-7134-4c43-9934-d0cb1b00c72b.png)
-
 
 4. Once improv has allowed start, type `run` into the command line. This will start running each actor, executing user defined run functions.
 5. To end the demo, type `quit` into the command line. 
