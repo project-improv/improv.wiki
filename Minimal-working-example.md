@@ -8,7 +8,7 @@ Recall that improv is a software platform that is composed of "actors" that comm
 
 In this example, we will have two actors, denoted "Generator" and "Processor", each connected to "Store". We have the following diagram:
 
-***Figure here***
+![improv_diagram](https://user-images.githubusercontent.com/104780909/199650148-7e9493c5-1ba6-4f28-9e03-283d5a28efc1.jpg)
 
 At each time step, Generator will generate 5 integers from 1-100, and send them to Processor. Processor will then compute the average of these 5 numbers and output them to stdout. It will also keep track of a cumulative average. 
 
@@ -19,7 +19,8 @@ To start the demo, execute the following commands:
 2. Run `python sample_demo.py`. 
 3. When you see that improv has started all processes, type `setup` into the command line. This will begin the setup process, executing user defined setup functions. You should see the following output:
 
-***OUTPUT***
+![improvwikioutput1](https://user-images.githubusercontent.com/104780909/199650389-dd0da8c4-7134-4c43-9934-d0cb1b00c72b.png)
+
 
 4. Once improv has allowed start, type `run` into the command line. This will start running each actor, executing user defined run functions.
 5. To end the demo, type `quit` into the command line. 
