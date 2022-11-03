@@ -26,7 +26,7 @@ To start the demo, execute the following commands:
 
 # Explanation
 
-For an explanation of what is going on internally when improv is running, please consult the wiki page on building your own actors and actor system. For now, we can give a high level explanation.
+For an explanation of what is going on internally when improv is running, please consult the [wiki page](https://github.com/project-improv/improv/wiki/Building-your-own-actor-system) on building your own actors and actor system. For now, we can give a high level explanation.
 
 ## Setup
 
@@ -39,7 +39,7 @@ When "run" is run, every actor is sent a signal to execute their run function. T
 
 ## The config file
 
-The config file specifies the identity and graph structure of the actors. For more of an explanation, please consult the wiki page on building an actor system.
+The config file specifies the identity and graph structure of the actors. For more of an explanation, please consult the [wiki page](https://github.com/project-improv/improv/wiki/Building-your-own-actor-system) on building an actor system.
 
 ## The role of Nexus 
 
