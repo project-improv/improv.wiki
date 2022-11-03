@@ -12,7 +12,7 @@ In this example, we will have two actors, denoted "Generator" and "Processor", e
 
 At each time step, Generator will generate 5 integers from 1-100, and send them to Processor. Processor will then compute the average of these 5 numbers and output them to stdout. It will also keep track of a cumulative average. 
 
-\*Note that the arrows between the store and the actors is dashed, unlike the arrow between actors. This is to denote that while the link between actors is an object(an instance of Link.py) that explicitly allows communication, any actor by default has read and write access to the store. 
+\*\*\*Note that the arrows between the store and the actors is dashed, unlike the arrow between actors. This is to denote that while the link between actors is an object(an instance of Link.py) that explicitly allows communication, any actor by default has read and write access to the store. 
 
 # Running the demo
 
