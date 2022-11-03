@@ -6,7 +6,7 @@ For demonstration purposes, we have provided an example of an actor system withi
 
 Recall that improv is a software platform that is composed of "actors" that communicate with each other. The arrangement of these actors and the communication between them can be modeled as a directed acyclic graph, where each actor is a node, and each edge is a communication link. Recall also that there is a server class called "Nexus" that handles the actors, as well as a data store called "Store". 
 
-In this example, we will have two actors, denoted "Generator" and "Processor", each connected to "Nexus" and "Store". We have the following diagram:
+In this example, we will have two actors, denoted "Generator" and "Processor", each connected to "Store". We have the following diagram:
 
 ***Figure here***
 
