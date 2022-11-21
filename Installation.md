@@ -31,7 +31,7 @@ conda install -n base -c conda-forge mamba
     git clone https://github.com/pearsonlab/CaImAn/
     cd CaImAn
     git checkout lite
-    conda env create -n improv -f environment.yml
+    mamba env create -n improv -f environment.yml
     conda activate improv
     pip install .
     cd ..
@@ -39,7 +39,7 @@ conda install -n base -c conda-forge mamba
 
 1. Install `improv` (see also [[Building and Packaging]])
     ```bash
-    conda install pyqtgraph
+    mamba install pyqtgraph
     pip install build 
     git clone https://github.com/pearsonlab/improv
     cd improv
