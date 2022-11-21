@@ -15,7 +15,7 @@
 
 ### Windows
 
-Please consult the separate page for Windows Installation.
+Please consult [[installation for Windows]].
 
 # Installation
 
