@@ -10,7 +10,7 @@
 
 ### macOS
    ```bash
-   xcode-select install
+   xcode-select --install
    ```
 
 ### Windows
@@ -21,7 +21,12 @@ Please consult the separate page for Windows Installation.
 
 1. Install [Miniconda](https://docs.conda.io/en/latest/miniconda.html) (a package manager for Python).
 
-2. Install `CaImAn`.
+1. Install [mamba](https://mamba.readthedocs.io/en/latest/):
+```
+conda install -n base -c conda-forge mamba
+```
+
+1. Install `CaImAn`.
     ```bash
     git clone https://github.com/pearsonlab/CaImAn/
     cd CaImAn
@@ -32,23 +37,20 @@ Please consult the separate page for Windows Installation.
     cd ..
     ```
 
-3. Install `improv`
+1. Install `improv` (see also [[Building and Packaging]])
     ```bash
     conda install pyqtgraph
-    pip install lmdb pyarrow==0.13
+    pip install build 
     git clone https://github.com/pearsonlab/improv
+    cd improv
+    python -m build 
+    pip install -e .
     ````
 
-4. Set the environmental variables for proper `CaImAn` functionality.
+1. Set the environmental variables for proper `CaImAn` functionality.
    ```bash
    export MKL_NUM_THREADS=1
    export OPENBLAS_NUM_THREADS=1
-   ```
-
-5. Add `improv` to `PYTHONPATH`.
-   An absolute path is needed as shown in the example below.
-   ```bash
-   export PYTHONPATH=$PYTHONPATH:/home/user/improv/src  # Example path to improv/src
    ```
 
 Note that the environmental variables has to be redefined every time a new shell is started. A more permanent solution would be to include these commands into the `.bashrc` or `.zshrc` file so that the variables are automatically redefined.
