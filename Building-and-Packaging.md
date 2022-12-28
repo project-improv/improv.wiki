@@ -24,3 +24,16 @@ or you can run
 pip install -e .[all]
 ```
 to get everything.
+
+# Building documents locally
+Currently, we have [GitHub Actions](https://docs.github.com/en/actions) set up to build the Jupyter Book [automatically](https://jupyterbook.org/en/stable/publish/gh-pages.html#automatically-host-your-book-with-github-actions). But for previewing changes locally, you will want to build the documents and check them yourself.
+
+To do that, you'll first need to install the docs dependencies with
+```
+pip install -e .[docs]
+```
+Then simply run
+```
+jupyter-book build docs
+```
+and open `docs/_build/html/index.html` in your browser.
