@@ -13,3 +13,14 @@ pip install --editable .
 will install the package in editable mode, which means that changes in the project directory will affect the code that is run (i.e., the installation will not copy over the code to `site-packages` but simply link the project directory. 
 
 When uninstalling, be sure to do so _from outside the project directory_, since otherwise, `pip` only appears to find the command line script, not the full package.
+
+# Optional dependencies
+By default, the procedure above only installs the requirements for running _improv_ itself. If you also want to run tests and build documentation, you should run, e.g.,
+```
+pip install -e .[tests,docs]
+```
+or you can run 
+```
+pip install -e .[all]
+```
+to get everything.
