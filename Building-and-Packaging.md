@@ -19,11 +19,10 @@ By default, the procedure above only installs the requirements for running _impr
 ```
 pip install -e .[tests,docs]
 ```
-or you can run 
+However, due to [this pyzmq issue](https://github.com/zeromq/libzmq/issues/3313), if you're running on Ubuntu, you need to specify
 ```
-pip install -e .[all]
+pip install -e .[tests,docs] --no-binary pyzmq
 ```
-to get everything.
 
 # Building documents locally
 Currently, we have [GitHub Actions](https://docs.github.com/en/actions) set up to build the Jupyter Book [automatically](https://jupyterbook.org/en/stable/publish/gh-pages.html#automatically-host-your-book-with-github-actions). But for previewing changes locally, you will want to build the documents and check them yourself.
