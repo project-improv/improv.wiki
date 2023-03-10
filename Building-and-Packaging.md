@@ -12,6 +12,12 @@ pip install --editable .
 ```
 will install the package in editable mode, which means that changes in the project directory will affect the code that is run (i.e., the installation will not copy over the code to `site-packages` but simply link the project directory. 
 
+**Note:**
+Due to [this pyzmq issue](https://github.com/zeromq/libzmq/issues/3313), if you're running on Ubuntu, you need to specify
+```
+pip install -e . --no-binary pyzmq
+```
+
 When uninstalling, be sure to do so _from outside the project directory_, since otherwise, `pip` only appears to find the command line script, not the full package.
 
 # Optional dependencies
@@ -19,10 +25,7 @@ By default, the procedure above only installs the requirements for running _impr
 ```
 pip install -e .[tests,docs]
 ```
-However, due to [this pyzmq issue](https://github.com/zeromq/libzmq/issues/3313), if you're running on Ubuntu, you need to specify
-```
-pip install -e .[tests,docs] --no-binary pyzmq
-```
+
 
 # Building documents locally
 Currently, we have [GitHub Actions](https://docs.github.com/en/actions) set up to build the Jupyter Book [automatically](https://jupyterbook.org/en/stable/publish/gh-pages.html#automatically-host-your-book-with-github-actions). But for previewing changes locally, you will want to build the documents and check them yourself.
