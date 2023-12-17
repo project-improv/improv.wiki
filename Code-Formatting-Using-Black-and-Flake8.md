@@ -1,10 +1,10 @@
-A GitHub action has been set up to test the code format for every `git push` on `main` and `dev` branch, so it is better to fix the format error before pushing your code.
+A GitHub action has been set up to test the code format for every `git push` on `main` and `dev` branch, so it'll be better to fix the format error before pushing your code.
 
 # Install dependencies
 Run `pip install -e .[lint]` in terminal 
 
 # Before pushing your code to dev or main branch
-You should locate at the root directory of improv to trigger the black and flake8 customized configuration. Otherwise both will use their default configuration and cause potential conflict 
+Locate at the root directory of improv to trigger the black and flake8 customized configuration. Otherwise both will use their default configuration and cause potential conflict 
 
 ### 1. Use black to automatically format code
 
@@ -19,4 +19,4 @@ then manually fix all reported format error
 `black path_to_your_file`
 
 # After pushing your code 
-If there is any test failed in the action workflow, fix flake8 error reported in the workflow, redo steps in 'Before commit your code' section and push you code again
+If there is any test failed in the action workflow, fix flake8 error reported in the workflow, redo steps in 'Before commit your code' section and push your code again
